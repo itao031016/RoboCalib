@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robocalib-tools"
+version = "0.1.0"
+description = "Offline hand-eye calibration, holdout checks, camera drift screening and RGB-D alignment"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = ["numpy>=1.21.5", "opencv-python-headless>=4.8,<6"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+robocalib = "robocalib.cli:main"
+
+[project.urls]
+Repository = "https://github.com/itao031016/RoboCalib"
+
+[tool.setuptools.packages.find]
+where = ["src"]
